@@ -36,7 +36,7 @@ const mobileLabelOffsets = {
   '10014':[45,10],
 };
 const majorCodes = ['KMT','DPP','TPP','IND','OTHER'];
-const state = { counties: [], byCode: new Map(), results: new Map(), selected: null, hovered: null, search: '', status: 'loading', checkedAt: null, lastGoodAt: null, mapReady: false, listOpen: false };
+const state = { counties: [], byCode: new Map(), results: new Map(), selected: null, hovered: null, search: '', status: 'loading', checkedAt: null, lastGoodAt: null, sourceLabel: 'CEC', mapReady: false, listOpen: false };
 let scene, camera, renderer, controls, raycaster, mapGroup, countyMeshes = new Map(), labels = new Map(), hitMeshes = [];
 let focusAnimation = null;
 let pointerDown = null;
@@ -78,7 +78,7 @@ function resultFor(code) { return state.results.get(code) || { votes: {}, electe
 function candidatesWithVotes(county) {
   const race = resultFor(county.code);
   const total = county.candidates.reduce((sum, c) => sum + (race.votes[c.number] || 0), 0);
-  return county.candidates.map(c => ({ ...c, key: partyKey(c.party), votes: race.votes[c.number] ?? null, pct: total ? (race.votes[c.number] || 0) / total : null, elected: !!race.elected[c.number] }))
+  return county.candidates.map(c => ({ ...c, key: partyKey(c.party), votes: race.votes[c.number] ?? null, pct: total && race.votes[c.number] != null ? race.votes[c.number] / total : null, elected: !!race.elected[c.number] }))
     .sort((a,b) => total ? (b.votes || 0) - (a.votes || 0) : a.number - b.number);
 }
 function leaderFor(code) {
@@ -130,7 +130,7 @@ function mountShell() {
   document.querySelector('.map-heading h2').innerHTML = '臺灣選舉地圖<span>。</span>';
   document.querySelector('.map-heading h2').insertAdjacentHTML('afterend', '<div class="map-english">TAIWAN ELECTION ATLAS / 2026</div>');
   document.querySelector('.map-legend .legend-title').innerHTML = '地圖圖例 <span>MAP KEY</span>';
-  document.querySelector('.sidebar-foot small').textContent = STATIC_SITE ? '中選會 · 每 15 秒檢查最新發布' : '中央選舉委員會 · 每 15 秒檢查';
+  document.querySelector('.sidebar-foot small').textContent = STATIC_SITE ? '每 15 秒檢查；資料快照約每 5 分鐘更新' : '每 15 秒檢查最新票數';
   document.querySelector('.footer > span:first-child').textContent = '臺灣開票 / 2026';
   document.querySelector('#search').addEventListener('input', e => { state.search = e.target.value.trim().toLowerCase(); renderCountyList(); });
   document.querySelector('#mobileList').addEventListener('click', () => document.querySelector('#sidebar').classList.add('open'));
@@ -158,14 +158,14 @@ function renderRaceCard() {
   const node = document.querySelector('#raceCard');
   const county = state.byCode.get(state.selected);
   if (!county) {
-    node.innerHTML = `<div class="panel-tag">02 / SELECT A RACE <span>選擇選區</span></div><div class="race-empty-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-center">22</div></div><h3>Pick a place<br>on the map.</h3><p>Click any county or city to see its candidates and live CEC count.</p><p class="tc">點選地圖上的縣市，查看候選人與即時開票數據。</p><div class="race-empty-footer">${icon('info',16)} Every race, one place at a time.</div>`;
+    node.innerHTML = `<div class="panel-tag">02 / SELECT A RACE <span>選擇選區</span></div><div class="race-empty-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-center">22</div></div><h3>Pick a place<br>on the map.</h3><p>Click any county or city to see its candidates and live count.</p><p class="tc">點選地圖上的縣市，查看候選人與即時開票數據。</p><div class="race-empty-footer">${icon('info',16)} Every race, one place at a time.</div>`;
     return;
   }
   const candidates = candidatesWithVotes(county);
   const race = resultFor(county.code);
   const total = candidates.reduce((sum,c) => sum + (c.votes || 0), 0);
   const leader = total ? candidates[0] : null;
-  node.innerHTML = `<div class="panel-tag">02 / RACE DETAIL <span>選區詳情</span><button class="card-close" id="closeRace" aria-label="Close race detail">${icon('close',16)}</button></div><div class="race-header"><div><span class="race-location">${esc(county.zh)} <i>·</i> ${esc(county.en)}</span><h3>${esc(county.en.replace(/ (City|County)$/,''))}<span>.</span></h3><p>${county.en.endsWith('City') ? 'MAYOR' : 'COUNTY MAGISTRATE'} <span>·</span> ${county.en.endsWith('City') ? '市長' : '縣長'}選舉</p></div><div class="race-count">${String(candidates.length).padStart(2,'0')}<small>CANDIDATES<br>位候選人</small></div></div><div class="race-progress"><div><span>${race.available ? (candidates.some(c => c.elected) ? 'WINNER · 當選' : 'CURRENT LEADER · 目前領先') : 'AWAITING OFFICIAL COUNT · 等待開票'}</span><strong>${total ? `${fmt(total)} votes` : '—'}</strong></div><div class="progress-line"><i style="width:${total ? Math.min(100, Math.max(8, (leader.pct || 0)*100)) : 0}%;background:${leader ? partyInfo[leader.key].color : '#718387'}"></i></div></div><div class="candidate-label"><span>THE BALLOT <small>候選人名單</small></span><span>VOTE SHARE <small>得票率</small></span></div><div class="candidate-list">${candidates.map((c,i) => `<div class="candidate ${i===0 && total ? 'candidate-leading' : ''}"><div class="candidate-top"><span class="ballot-no">${c.number}</span><div class="candidate-person"><strong>${esc(c.name)}</strong><small>${esc(romanize(c.name))}</small></div><div class="candidate-score"><strong>${c.pct === null ? '—' : `${(c.pct*100).toFixed(1)}%`}</strong><small>${c.votes === null ? '等待開票' : `${fmt(c.votes)} 票`}</small></div></div><div class="candidate-party"><i style="background:${partyInfo[c.key].color}"></i>${esc(c.party)} <span>· ${partyInfo[c.key].en}</span>${c.elected ? '<b>當選</b>' : ''}</div>${c.pct !== null ? `<div class="candidate-bar"><i style="width:${(c.pct*100).toFixed(2)}%;background:${partyInfo[c.key].color}"></i></div>` : ''}</div>`).join('')}</div><a class="race-source" href="${esc(county.source)}" target="_blank" rel="noopener noreferrer">Candidate list: CEC · 候選人資料來源：中選會 ${icon('arrow',14)}</a>`;
+  node.innerHTML = `<div class="panel-tag">02 / RACE DETAIL <span>選區詳情</span><button class="card-close" id="closeRace" aria-label="Close race detail">${icon('close',16)}</button></div><div class="race-header"><div><span class="race-location">${esc(county.zh)} <i>·</i> ${esc(county.en)}</span><h3>${esc(county.en.replace(/ (City|County)$/,''))}<span>.</span></h3><p>${county.en.endsWith('City') ? 'MAYOR' : 'COUNTY MAGISTRATE'} <span>·</span> ${county.en.endsWith('City') ? '市長' : '縣長'}選舉</p></div><div class="race-count">${String(candidates.length).padStart(2,'0')}<small>CANDIDATES<br>位候選人</small></div></div><div class="race-progress"><div><span>${race.available ? (candidates.some(c => c.elected) ? 'WINNER · 當選' : 'CURRENT LEADER · 目前領先') : 'AWAITING COUNT · 等待開票'}</span><strong>${total ? `${fmt(total)} votes` : '—'}</strong></div><div class="progress-line"><i style="width:${total ? Math.min(100, Math.max(8, (leader.pct || 0)*100)) : 0}%;background:${leader ? partyInfo[leader.key].color : '#718387'}"></i></div></div><div class="candidate-label"><span>THE BALLOT <small>候選人名單</small></span><span>${race.sourceKind === 'etnews-via-udn' ? 'REPORTED SHARE <small>已回報票數占比</small>' : 'VOTE SHARE <small>得票率</small>'}</span></div><div class="candidate-list">${candidates.map((c,i) => `<div class="candidate ${i===0 && total ? 'candidate-leading' : ''}"><div class="candidate-top"><span class="ballot-no">${c.number}</span><div class="candidate-person"><strong>${esc(c.name)}</strong><small>${esc(romanize(c.name))}</small></div><div class="candidate-score"><strong>${c.pct === null ? '—' : `${(c.pct*100).toFixed(1)}%`}</strong><small>${c.votes === null ? '未提供票數' : `${fmt(c.votes)} 票`}</small></div></div><div class="candidate-party"><i style="background:${partyInfo[c.key].color}"></i>${esc(c.party)} <span>· ${partyInfo[c.key].en}</span>${c.elected ? '<b>當選</b>' : ''}</div>${c.pct !== null ? `<div class="candidate-bar"><i style="width:${(c.pct*100).toFixed(2)}%;background:${partyInfo[c.key].color}"></i></div>` : ''}</div>`).join('')}</div><a class="race-source" href="${esc(race.available ? race.sourceUrl : county.source)}" target="_blank" rel="noopener noreferrer">${race.sourceKind === 'etnews-via-udn' ? 'Early tally: 東森 via UDN · 媒體報票（僅列已提供的候選人票數）；非中選會正式結果' : 'Vote count: CEC · 中選會開票數據'} ${icon('arrow',14)}</a>`;
   document.querySelector('#closeRace').addEventListener('click', () => { state.selected = null; renderCountyList(); renderRaceCard(); updateMapColors(); resetView(); });
 }
 function renderSeatsCard() {
@@ -200,11 +200,11 @@ function setStatus(status, checkedAt) {
   state.status = status; state.checkedAt = checkedAt;
   const badge = document.querySelector('#liveBadge');
   badge.className = `live-badge ${status}`;
-  badge.querySelector('span:last-child').textContent = ({ live:'CEC LIVE · 開票中', final:'FINAL · 全部當選', partial:'PARTIAL · 部分延遲', error:'CEC UNAVAILABLE · 連線異常', waiting:'WAITING · 等待開票' })[status] || 'CHECKING CEC';
+  badge.querySelector('span:last-child').textContent = ({ live:`${state.sourceLabel} LIVE · 開票中`, final:'FINAL · 全部當選', partial:'PARTIAL · 部分延遲', error:'SOURCE UNAVAILABLE · 連線異常', waiting:'WAITING · 等待開票' })[status] || 'CHECKING RESULTS';
   const checked = checkedAt ? `${timeString(checkedAt)} TST` : '—';
   const lastGood = state.lastGoodAt ? ` · last confirmed ${timeString(state.lastGoodAt)} TST` : '';
-  document.querySelector('#footerStatus').textContent = `中選會 CEC · checked ${checked}${status === 'partial' || status === 'error' ? lastGood : ''} · ${STATIC_SITE ? 'checking for a new Pages snapshot every 15s' : '15s check'}`;
-  document.querySelector('#mapSubtitle').textContent = status === 'live' || status === 'final' ? `中選會最新公告 · Last checked ${checked} · Drag to pan` : status === 'partial' || status === 'error' ? `部分資料延遲 · Last confirmed ${timeString(state.lastGoodAt)} TST · Drag to pan` : `等待中選會開票 · Awaiting official count · Last checked ${checked}`;
+  document.querySelector('#footerStatus').textContent = `${state.sourceLabel} · checked ${checked}${status === 'partial' || status === 'error' ? lastGood : ''} · ${STATIC_SITE ? 'checking for a new Pages snapshot every 15s' : '15s check'}`;
+  document.querySelector('#mapSubtitle').textContent = status === 'live' || status === 'final' ? `${state.sourceLabel} · Last checked ${checked} · Drag to pan` : status === 'partial' || status === 'error' ? `部分資料延遲 · Last confirmed ${timeString(state.lastGoodAt)} TST · Drag to pan` : `等待開票 · Awaiting count · Last checked ${checked}`;
 }
 async function refreshResults() {
   if (refreshing) return;
@@ -214,6 +214,9 @@ async function refreshResults() {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     state.results = new Map((data.races || []).map(r => [r.code,r]));
+    const sourceKinds = new Set((data.races || []).filter(race => race.available).map(race => race.sourceKind));
+    state.sourceLabel = sourceKinds.has('etnews-via-udn') ? sourceKinds.has('cec') ? 'CEC + 東森/UDN' : '東森/UDN · media tally' : 'CEC';
+    document.querySelector('.sidebar-foot strong').textContent = sourceKinds.has('etnews-via-udn') ? '東森媒體報票 · UDN 轉載' : 'Official CEC data';
     const confirmedTimes = (data.races || []).map(race => race.updatedAt).filter(Boolean);
     if (confirmedTimes.length) state.lastGoodAt = confirmedTimes.sort().at(-1);
     const allFinal = data.races?.length === 22 && data.races.every(race => Object.values(race.elected || {}).some(Boolean));
