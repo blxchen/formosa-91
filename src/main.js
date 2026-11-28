@@ -16,12 +16,23 @@ const partyInfo = {
   IND: { zh: '無黨籍', en: 'Independent', short: 'IND', color: '#b5bec4', before: 2, leaderZh: '—', leaderEn: 'No party leader', logo: null },
   OTHER: { zh: '其他政黨', en: 'Other parties', short: 'OTH', color: '#beaa79', before: 0, leaderZh: '—', leaderEn: 'Various', logo: null },
 };
-const prominent = new Set(['63000','68000','66000','67000','64000','10016','09020','09007']);
 const previousWinner = { '63000':'KMT','65000':'KMT','68000':'KMT','66000':'KMT','67000':'DPP','64000':'DPP','10004':'KMT','10005':'IND','10007':'KMT','10008':'KMT','10009':'KMT','10010':'DPP','10013':'DPP','10002':'KMT','10015':'KMT','10014':'KMT','10016':'DPP','09020':'IND','09007':'KMT','10017':'KMT','10018':'TPP','10020':'KMT' };
 const places = {
   '63000': [121.52,25.04], '65000':[121.57,24.84], '68000':[121.20,24.98], '66000':[120.81,24.17],
   '67000':[120.28,23.12], '64000':[120.56,22.92], '10002':[121.75,24.65], '10016':[119.58,23.56],
   '09020':[118.32,24.44], '09007':[119.93,26.16],
+};
+// Spread labels around the compact northern cities and Chiayi at the overview zoom.
+const overviewLabelOffsets = {
+  '63000':[8,-22], '65000':[45,17], '68000':[-20,-20], '10017':[48,-18],
+  '10004':[-75,-25], '10018':[-65,19], '10002':[23,4], '10005':[-8,11],
+  '10010':[-4,16], '10020':[-52,-15],
+};
+const mobileLabelOffsets = {
+  '65000':[68,6], '10002':[73,38], '66000':[-42,0], '10007':[0,22],
+  '10009':[0,47], '10008':[56,-5], '10020':[-135,22], '10010':[-86,45],
+  '67000':[20,55], '64000':[-90,37], '10013':[0,17], '10015':[86,25],
+  '10014':[45,10],
 };
 const majorCodes = ['KMT','DPP','TPP','IND','OTHER'];
 const state = { counties: [], byCode: new Map(), results: new Map(), selected: null, hovered: null, search: '', status: 'loading', checkedAt: null, lastGoodAt: null, mapReady: false, listOpen: false };
@@ -300,10 +311,12 @@ async function initMap() {
     const hit = pickCounty(e); if (hit !== state.hovered) { state.hovered=hit; renderer.domElement.style.cursor=hit?'pointer':'grab'; updateMapColors(); }
   });
   renderer.domElement.addEventListener('pointerleave',()=>{state.hovered=null;updateMapColors();});
-  for (const code of prominent) {
-    const county = state.byCode.get(code); if (!county) continue;
+  for (const county of state.counties) {
+    const code = county.code;
     const el = document.createElement('div'); el.className='map-label'; el.dataset.code=code;
-    el.innerHTML=`<strong>${esc(county.en.replace(/ (City|County)$/,''))}</strong><small>${esc(county.zh)}</small>`;
+    const shortName=/^(Hsinchu|Chiayi) /.test(county.en) ? county.en : county.en.replace(/ (City|County)$/,'');
+    el.innerHTML=`<strong>${esc(shortName)}</strong><small>${esc(county.zh)}</small>`;
+    el.title=`${county.en} · ${county.zh}`;
     document.querySelector('#mapLabels').appendChild(el); labels.set(code,el);
   }
   const observer = new ResizeObserver(() => { camera.aspect=host.clientWidth/host.clientHeight;camera.updateProjectionMatrix();renderer.setSize(host.clientWidth,host.clientHeight); });
@@ -364,13 +377,19 @@ function zoom(factor) {
 function updateLabels() {
   if (!camera || !renderer) return;
   const rect=renderer.domElement.getBoundingClientRect();
+  const overview=Math.min(1,Math.max(0,(camera.position.distanceTo(controls.target)-70)/45));
+  const mobile=rect.width<600;
+  const compact=mobile ? 0.8 : 1;
   for (const [code,el] of labels) {
-    const p=project(places[code]);
+    const p=project(places[code] || countyCenter(code));
     const vector=new THREE.Vector3(p.x,2,-p.y).project(camera);
     const visible=vector.z<1 && vector.z>-1 && Math.abs(vector.x)<1.05 && Math.abs(vector.y)<1.05;
     el.style.display=visible?'flex':'none';
     el.style.left=`${(vector.x*.5+.5)*rect.width}px`;
     el.style.top=`${(-vector.y*.5+.5)*rect.height}px`;
+    const [dx,dy]=(mobile ? mobileLabelOffsets[code] : null) || overviewLabelOffsets[code] || [0,0];
+    el.style.setProperty('--label-dx',`${dx*overview*compact}px`);
+    el.style.setProperty('--label-dy',`${dy*overview*compact}px`);
   }
 }
 function animate(now=performance.now()) {

@@ -47,7 +47,7 @@
 .map-heading h2 span,.seats-head h3 span,.race-header h3 span{color:#db6258}
 .map-english{font:800 9px 'Manrope',sans-serif;letter-spacing:.18em;color:#e6aa8e;margin-bottom:10px}
 .map-heading p{color:#c0d5d2}
-.map-label{color:#fff9ec;text-shadow:0 2px 8px #082834,0 0 15px #082834}
+.map-label{color:#fff9ec;text-shadow:0 2px 8px #082834,0 0 15px #082834;transform:translate(calc(-50% + var(--label-dx,0px)),calc(-50% + var(--label-dy,0px)))}
 .map-label.selected,.map-label.selected small{color:#ffbd9e}
 .compass-star{background:linear-gradient(#de6c59 50%,#83abb0 50%)}
 .map-controls{background:#fff8eced;border-color:#e2c5ae}
@@ -120,4 +120,4 @@
 @media(max-width:1350px){.dashboard{grid-template-columns:270px minmax(0,1fr) 340px}}
 @media(max-width:1050px){.dashboard{grid-template-columns:240px minmax(0,1fr) 300px}.brand-word{font-size:17px}}
 @media(max-width:800px){.topbar{height:70px;flex-basis:70px}.taiwan-seal{width:34px;height:34px;flex-basis:34px}.brand-word{font-size:16px}.brand-word small{font-size:7px}.sidebar{inset:70px 0 0 auto}.right-rail{background:#e9e2d5;border-top-color:#d4cbbd}.mobile-list-btn{background:#fff8ec;border-color:#dfc3ac;color:#91443e}}
-@media(max-width:600px){.map-heading h2{font-size:24px}.map-english{font-size:7px}.footer{font-size:7px}}
+@media(max-width:600px){.map-stage{height:70vh;min-height:600px}.map-heading h2{font-size:24px}.map-english{font-size:7px}.footer{font-size:7px}}
