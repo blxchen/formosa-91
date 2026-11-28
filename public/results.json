@@ -1,7 +1,7 @@
 {
   "source": "https://vote.cec.gov.tw/2026-local/zh-TW; https://udn.com/vote2026/api/votecounting_first?sort=count",
   "earlyTallyError": null,
-  "checkedAt": "2026-11-28T09:02:51.896Z",
+  "checkedAt": "2026-11-28T09:03:14.719Z",
   "pollIntervalMs": 30000,
   "races": [
     {
@@ -13,8 +13,8 @@
       "elected": {},
       "available": true,
       "fresh": true,
-      "checkedAt": "2026-11-28T09:02:51.896Z",
-      "updatedAt": "2026-11-28T09:02:51.896Z",
+      "checkedAt": "2026-11-28T09:03:14.719Z",
+      "updatedAt": "2026-11-28T09:03:14.719Z",
       "sourceUrl": "https://udn.com/vote2026/api/votecounting_first?sort=count",
       "sourceKind": "etnews-via-udn",
       "reportedCandidateCount": 2
@@ -22,16 +22,16 @@
     {
       "code": "65000",
       "votes": {
-        "1": 485,
-        "2": 9,
-        "3": 547
+        "1": 611,
+        "2": 11,
+        "3": 669
       },
       "elected": {},
       "available": true,
       "fresh": true,
       "httpStatus": 200,
-      "checkedAt": "2026-11-28T09:02:49.044Z",
-      "updatedAt": "2026-11-28T09:02:49.044Z",
+      "checkedAt": "2026-11-28T09:03:13.184Z",
+      "updatedAt": "2026-11-28T09:03:13.184Z",
       "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/65000000000000000.html",
       "sourceKind": "cec",
       "parseWarning": false
@@ -45,8 +45,8 @@
       "elected": {},
       "available": true,
       "fresh": true,
-      "checkedAt": "2026-11-28T09:02:51.896Z",
-      "updatedAt": "2026-11-28T09:02:51.896Z",
+      "checkedAt": "2026-11-28T09:03:14.719Z",
+      "updatedAt": "2026-11-28T09:03:14.719Z",
       "sourceUrl": "https://udn.com/vote2026/api/votecounting_first?sort=count",
       "sourceKind": "etnews-via-udn",
       "reportedCandidateCount": 2
@@ -62,8 +62,8 @@
       "available": true,
       "fresh": true,
       "httpStatus": 200,
-      "checkedAt": "2026-11-28T09:02:49.046Z",
-      "updatedAt": "2026-11-28T09:02:49.046Z",
+      "checkedAt": "2026-11-28T09:03:13.186Z",
+      "updatedAt": "2026-11-28T09:03:13.186Z",
       "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/66000000000000000.html",
       "sourceKind": "cec",
       "parseWarning": false
@@ -71,17 +71,17 @@
     {
       "code": "67000",
       "votes": {
-        "1": 5,
-        "2": 503,
-        "3": 661,
-        "4": 18
+        "1": 8,
+        "2": 642,
+        "3": 899,
+        "4": 28
       },
       "elected": {},
       "available": true,
       "fresh": true,
       "httpStatus": 200,
-      "checkedAt": "2026-11-28T09:02:49.046Z",
-      "updatedAt": "2026-11-28T09:02:49.046Z",
+      "checkedAt": "2026-11-28T09:03:13.186Z",
+      "updatedAt": "2026-11-28T09:03:13.186Z",
       "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/67000000000000000.html",
       "sourceKind": "cec",
       "parseWarning": false
@@ -99,8 +99,8 @@
       "available": true,
       "fresh": true,
       "httpStatus": 200,
-      "checkedAt": "2026-11-28T09:02:50.826Z",
-      "updatedAt": "2026-11-28T09:02:50.826Z",
+      "checkedAt": "2026-11-28T09:03:13.697Z",
+      "updatedAt": "2026-11-28T09:03:13.697Z",
       "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/64000000000000000.html",
       "sourceKind": "cec",
       "parseWarning": false
@@ -114,8 +114,8 @@
       "elected": {},
       "available": true,
       "fresh": true,
-      "checkedAt": "2026-11-28T09:02:51.896Z",
-      "updatedAt": "2026-11-28T09:02:51.896Z",
+      "checkedAt": "2026-11-28T09:03:14.719Z",
+      "updatedAt": "2026-11-28T09:03:14.719Z",
       "sourceUrl": "https://udn.com/vote2026/api/votecounting_first?sort=count",
       "sourceKind": "etnews-via-udn",
       "reportedCandidateCount": 2
@@ -129,8 +129,8 @@
       "elected": {},
       "available": true,
       "fresh": true,
-      "checkedAt": "2026-11-28T09:02:51.896Z",
-      "updatedAt": "2026-11-28T09:02:51.896Z",
+      "checkedAt": "2026-11-28T09:03:14.719Z",
+      "updatedAt": "2026-11-28T09:03:14.719Z",
       "sourceUrl": "https://udn.com/vote2026/api/votecounting_first?sort=count",
       "sourceKind": "etnews-via-udn",
       "reportedCandidateCount": 2
@@ -144,8 +144,8 @@
       "elected": {},
       "available": true,
       "fresh": true,
-      "checkedAt": "2026-11-28T09:02:51.896Z",
-      "updatedAt": "2026-11-28T09:02:51.896Z",
+      "checkedAt": "2026-11-28T09:03:14.719Z",
+      "updatedAt": "2026-11-28T09:03:14.719Z",
       "sourceUrl": "https://udn.com/vote2026/api/votecounting_first?sort=count",
       "sourceKind": "etnews-via-udn",
       "reportedCandidateCount": 2
@@ -160,8 +160,8 @@
       "available": true,
       "fresh": true,
       "httpStatus": 200,
-      "checkedAt": "2026-11-28T09:02:50.828Z",
-      "updatedAt": "2026-11-28T09:02:50.828Z",
+      "checkedAt": "2026-11-28T09:03:13.698Z",
+      "updatedAt": "2026-11-28T09:03:13.698Z",
       "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10008000000000000.html",
       "sourceKind": "cec",
       "parseWarning": false
@@ -175,8 +175,8 @@
       "elected": {},
       "available": true,
       "fresh": true,
-      "checkedAt": "2026-11-28T09:02:51.896Z",
-      "updatedAt": "2026-11-28T09:02:51.896Z",
+      "checkedAt": "2026-11-28T09:03:14.719Z",
+      "updatedAt": "2026-11-28T09:03:14.719Z",
       "sourceUrl": "https://udn.com/vote2026/api/votecounting_first?sort=count",
       "sourceKind": "etnews-via-udn",
       "reportedCandidateCount": 2
@@ -191,8 +191,8 @@
       "available": true,
       "fresh": true,
       "httpStatus": 200,
-      "checkedAt": "2026-11-28T09:02:50.994Z",
-      "updatedAt": "2026-11-28T09:02:50.994Z",
+      "checkedAt": "2026-11-28T09:03:13.865Z",
+      "updatedAt": "2026-11-28T09:03:13.865Z",
       "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10010000000000000.html",
       "sourceKind": "cec",
       "parseWarning": false
@@ -206,8 +206,8 @@
       "elected": {},
       "available": true,
       "fresh": true,
-      "checkedAt": "2026-11-28T09:02:51.896Z",
-      "updatedAt": "2026-11-28T09:02:51.896Z",
+      "checkedAt": "2026-11-28T09:03:14.719Z",
+      "updatedAt": "2026-11-28T09:03:14.719Z",
       "sourceUrl": "https://udn.com/vote2026/api/votecounting_first?sort=count",
       "sourceKind": "etnews-via-udn",
       "reportedCandidateCount": 2
@@ -225,8 +225,8 @@
       "available": true,
       "fresh": true,
       "httpStatus": 200,
-      "checkedAt": "2026-11-28T09:02:50.995Z",
-      "updatedAt": "2026-11-28T09:02:50.995Z",
+      "checkedAt": "2026-11-28T09:03:13.865Z",
+      "updatedAt": "2026-11-28T09:03:13.865Z",
       "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10002000000000000.html",
       "sourceKind": "cec",
       "parseWarning": false
@@ -241,8 +241,8 @@
       "elected": {},
       "available": true,
       "fresh": true,
-      "checkedAt": "2026-11-28T09:02:51.896Z",
-      "updatedAt": "2026-11-28T09:02:51.896Z",
+      "checkedAt": "2026-11-28T09:03:14.719Z",
+      "updatedAt": "2026-11-28T09:03:14.719Z",
       "sourceUrl": "https://udn.com/vote2026/api/votecounting_first?sort=count",
       "sourceKind": "etnews-via-udn",
       "reportedCandidateCount": 3
@@ -256,8 +256,8 @@
       "elected": {},
       "available": true,
       "fresh": true,
-      "checkedAt": "2026-11-28T09:02:51.896Z",
-      "updatedAt": "2026-11-28T09:02:51.896Z",
+      "checkedAt": "2026-11-28T09:03:14.719Z",
+      "updatedAt": "2026-11-28T09:03:14.719Z",
       "sourceUrl": "https://udn.com/vote2026/api/votecounting_first?sort=count",
       "sourceKind": "etnews-via-udn",
       "reportedCandidateCount": 2
@@ -276,8 +276,8 @@
       "available": true,
       "fresh": true,
       "httpStatus": 200,
-      "checkedAt": "2026-11-28T09:02:51.160Z",
-      "updatedAt": "2026-11-28T09:02:51.160Z",
+      "checkedAt": "2026-11-28T09:03:14.031Z",
+      "updatedAt": "2026-11-28T09:03:14.031Z",
       "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10016000000000000.html",
       "sourceKind": "cec",
       "parseWarning": false
@@ -291,8 +291,8 @@
       "elected": {},
       "available": true,
       "fresh": true,
-      "checkedAt": "2026-11-28T09:02:51.896Z",
-      "updatedAt": "2026-11-28T09:02:51.896Z",
+      "checkedAt": "2026-11-28T09:03:14.719Z",
+      "updatedAt": "2026-11-28T09:03:14.719Z",
       "sourceUrl": "https://udn.com/vote2026/api/votecounting_first?sort=count",
       "sourceKind": "etnews-via-udn",
       "reportedCandidateCount": 2
@@ -306,8 +306,8 @@
       "elected": {},
       "available": true,
       "fresh": true,
-      "checkedAt": "2026-11-28T09:02:51.896Z",
-      "updatedAt": "2026-11-28T09:02:51.896Z",
+      "checkedAt": "2026-11-28T09:03:14.719Z",
+      "updatedAt": "2026-11-28T09:03:14.719Z",
       "sourceUrl": "https://udn.com/vote2026/api/votecounting_first?sort=count",
       "sourceKind": "etnews-via-udn",
       "reportedCandidateCount": 2
@@ -321,8 +321,8 @@
       "elected": {},
       "available": true,
       "fresh": true,
-      "checkedAt": "2026-11-28T09:02:51.896Z",
-      "updatedAt": "2026-11-28T09:02:51.896Z",
+      "checkedAt": "2026-11-28T09:03:14.719Z",
+      "updatedAt": "2026-11-28T09:03:14.719Z",
       "sourceUrl": "https://udn.com/vote2026/api/votecounting_first?sort=count",
       "sourceKind": "etnews-via-udn",
       "reportedCandidateCount": 2
@@ -338,8 +338,8 @@
       "available": true,
       "fresh": true,
       "httpStatus": 200,
-      "checkedAt": "2026-11-28T09:02:51.583Z",
-      "updatedAt": "2026-11-28T09:02:51.583Z",
+      "checkedAt": "2026-11-28T09:03:14.453Z",
+      "updatedAt": "2026-11-28T09:03:14.453Z",
       "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10018000000000000.html",
       "sourceKind": "cec",
       "parseWarning": false
@@ -353,8 +353,8 @@
       "elected": {},
       "available": true,
       "fresh": true,
-      "checkedAt": "2026-11-28T09:02:51.896Z",
-      "updatedAt": "2026-11-28T09:02:51.896Z",
+      "checkedAt": "2026-11-28T09:03:14.719Z",
+      "updatedAt": "2026-11-28T09:03:14.719Z",
       "sourceUrl": "https://udn.com/vote2026/api/votecounting_first?sort=count",
       "sourceKind": "etnews-via-udn",
       "reportedCandidateCount": 2
