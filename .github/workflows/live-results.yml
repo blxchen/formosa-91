@@ -8,10 +8,11 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: live-election-data
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   update:
@@ -47,3 +48,11 @@ jobs:
             fi
             sleep 20
           done
+      - name: Start the next refresh window
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(date -u +%Y%m%d%H%M)" -lt 202611282100 ]; then
+            gh workflow run live-results.yml --repo "$GITHUB_REPOSITORY" --ref main
+          fi
