@@ -4,7 +4,7 @@ const file = new URL('../public/results.json', import.meta.url);
 const published = 'https://blxchen.github.io/formosa-91/results.json';
 
 // A previous Pages publication is the fallback when a result source fails.
-if (process.env.GITHUB_ACTIONS) {
+if (process.env.GITHUB_ACTIONS && !process.env.LIVE_DATA_BRANCH) {
   try {
     const response = await fetch(`${published}?t=${Date.now()}`, { signal: AbortSignal.timeout(10_000) });
     if (response.ok) {

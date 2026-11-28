@@ -10,6 +10,7 @@ const SETN_LIVE_URL = 'https://www.youtube.com/embed/QWMgO9PlLKs?autoplay=1&mute
 const BASE = import.meta.env.BASE_URL;
 const STATIC_SITE = import.meta.env.PROD;
 const CHECK_MS = 15_000;
+const LIVE_RESULTS_URL = 'https://raw.githubusercontent.com/blxchen/formosa-91/live-data/public/results.json';
 const COUNT_START = Date.parse('2026-11-28T16:00:00+08:00');
 const partyInfo = {
   KMT: { zh: '中國國民黨', en: 'Kuomintang', short: 'KMT', color: '#3b83d0', before: 14, leaderZh: '鄭麗文', leaderEn: 'Cheng Li-wun', logo: `${BASE}logos/kmt.png` },
@@ -132,7 +133,7 @@ function mountShell() {
   document.querySelector('.map-heading h2').innerHTML = '臺灣選舉地圖<span>。</span>';
   document.querySelector('.map-heading h2').insertAdjacentHTML('afterend', '<div class="map-english">TAIWAN ELECTION ATLAS / 2026</div>');
   document.querySelector('.map-legend .legend-title').innerHTML = '地圖圖例 <span>MAP KEY</span>';
-  document.querySelector('.sidebar-foot small').textContent = STATIC_SITE ? '每 15 秒檢查；資料快照約每 5 分鐘更新' : '每 15 秒檢查最新票數';
+  document.querySelector('.sidebar-foot small').textContent = STATIC_SITE ? '每 15 秒檢查；票數約每 30 秒更新' : '每 15 秒檢查最新票數';
   document.querySelector('.footer > span:first-child').textContent = '臺灣開票 / 2026';
   document.querySelector('#search').addEventListener('input', e => { state.search = e.target.value.trim().toLowerCase(); renderCountyList(); });
   document.querySelector('#mobileList').addEventListener('click', () => document.querySelector('#sidebar').classList.add('open'));
@@ -208,24 +209,35 @@ function setStatus(status, checkedAt) {
   badge.querySelector('span:last-child').textContent = ({ live:`${state.sourceLabel} LIVE · 開票中`, final:'FINAL · 全部當選', partial:'PARTIAL · 部分延遲', error:'SOURCE UNAVAILABLE · 連線異常', waiting:'WAITING · 等待開票' })[status] || 'CHECKING RESULTS';
   const checked = checkedAt ? `${timeString(checkedAt)} TST` : '—';
   const lastGood = state.lastGoodAt ? ` · last confirmed ${timeString(state.lastGoodAt)} TST` : '';
-  document.querySelector('#footerStatus').textContent = `${state.sourceLabel} · checked ${checked}${status === 'partial' || status === 'error' ? lastGood : ''} · ${STATIC_SITE ? 'checking for a new Pages snapshot every 15s' : '15s check'}`;
+  document.querySelector('#footerStatus').textContent = `${state.sourceLabel} · checked ${checked}${status === 'partial' || status === 'error' ? lastGood : ''} · ${STATIC_SITE ? 'checking live data every 15s' : '15s check'}`;
   document.querySelector('#mapSubtitle').textContent = status === 'live' || status === 'final' ? `${state.sourceLabel} · Last checked ${checked} · Drag to pan` : status === 'partial' || status === 'error' ? `部分資料延遲 · Last confirmed ${timeString(state.lastGoodAt)} TST · Drag to pan` : `等待開票 · Awaiting count · Last checked ${checked}`;
 }
 async function refreshResults() {
   if (refreshing) return;
   refreshing = true;
   try {
-    const response = await fetch(STATIC_SITE ? `${BASE}results.json?t=${Date.now()}` : '/api/results', { cache:'no-store', signal:AbortSignal.timeout(40_000) });
+    let response;
+    if (STATIC_SITE) {
+      try {
+        response = await fetch(`${LIVE_RESULTS_URL}?t=${Date.now()}`, { cache:'no-store', signal:AbortSignal.timeout(15_000) });
+        if (!response.ok) throw new Error(`Live feed HTTP ${response.status}`);
+      } catch {
+        response = await fetch(`${BASE}results.json?t=${Date.now()}`, { cache:'no-store', signal:AbortSignal.timeout(15_000) });
+      }
+    } else {
+      response = await fetch('/api/results', { cache:'no-store', signal:AbortSignal.timeout(40_000) });
+    }
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     state.results = new Map((data.races || []).map(r => [r.code,r]));
     const sourceKinds = new Set((data.races || []).filter(race => race.available).map(race => race.sourceKind));
     state.sourceLabel = sourceKinds.has('etnews-via-udn') ? sourceKinds.has('cec') ? 'CEC + 東森/UDN' : '東森/UDN · media tally' : 'CEC';
     document.querySelector('.sidebar-foot strong').textContent = sourceKinds.has('etnews-via-udn') ? '東森媒體報票 · UDN 轉載' : 'Official CEC data';
+    document.querySelector('.sidebar-foot a').href = sourceKinds.has('etnews-via-udn') ? 'https://udn.com/vote2026/open' : CEC_URL;
     const confirmedTimes = (data.races || []).map(race => race.updatedAt).filter(Boolean);
     if (confirmedTimes.length) state.lastGoodAt = confirmedTimes.sort().at(-1);
     const allFinal = data.races?.length === 22 && data.races.every(race => Object.values(race.elected || {}).some(Boolean));
-    const overdue = STATIC_SITE && !allFinal && Date.now() - new Date(data.checkedAt).getTime() > 12 * 60_000;
+    const overdue = STATIC_SITE && !allFinal && Date.now() - new Date(data.checkedAt).getTime() > 3 * 60_000;
     const status = allFinal ? 'final' : data.available ? (data.staleRaces > 0 || overdue ? 'partial' : 'live') : data.sourceErrors > 0 && Date.now() >= COUNT_START ? 'error' : 'waiting';
     setStatus(status, data.checkedAt);
     renderCountyList(); renderRaceCard(); renderSeatsCard(); updateMapColors();

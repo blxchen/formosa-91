@@ -1,0 +1,45 @@
+name: Refresh live election data
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Runs during election day and counting night in Taiwan.
+    - cron: '*/5 0-20 28 11 *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-election-data
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: live-data
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - run: npm ci
+      - name: Poll sources and publish snapshots
+        env:
+          LIVE_DATA_BRANCH: '1'
+        run: |
+          git config user.name Codex
+          git config user.email codex@users.noreply.github.com
+          start=$(date +%s)
+          while [ "$(($(date +%s) - start))" -lt 260 ]; do
+            node scripts/build-results.mjs
+            git add public/results.json
+            if ! git diff --cached --quiet; then
+              git commit -m "Refresh election results"
+              git push origin HEAD:live-data
+            fi
+            sleep 20
+          done
