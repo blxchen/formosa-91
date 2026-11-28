@@ -36,5 +36,6 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
+      - run: sleep 20
       - id: deployment
         uses: actions/deploy-pages@v4
