@@ -2,8 +2,6 @@ import { defineConfig } from 'vite';
 import fs from 'node:fs/promises';
 
 const CEC = 'https://vote.cec.gov.tw/2026-local/zh-TW';
-const EARLY_TALLY_URL = 'https://udn.com/vote2026/api/votecounting_first?sort=count';
-const EARLY_TALLY_PAGE = 'https://udn.com/vote2026/open';
 const POLL_MS = 30_000;
 let cached = null;
 let expires = 0;
@@ -66,28 +64,6 @@ async function fetchCounty(county) {
   }
 }
 
-// UDN exposes an early broadcaster tally before completed polling stations reach CEC.
-// Use one broadcaster consistently per county; never combine different tallies.
-async function fetchEarlyTallies(counties) {
-  const response = await fetch(EARLY_TALLY_URL, { signal: AbortSignal.timeout(10_000), headers: { 'user-agent': 'FormosaVote/1.0 (public election results reader)' } });
-  if (!response.ok) throw new Error(`Early tally HTTP ${response.status}`);
-  const data = await response.json();
-  if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Invalid early tally');
-  const byName = new Map(Object.values(data).filter(entry => entry?.city && Array.isArray(entry.candidate)).map(entry => [entry.city.replaceAll('台', '臺'), entry]));
-  const checkedAt = new Date().toISOString();
-  return new Map(counties.map(county => {
-    const entry = byName.get(county.zh.replaceAll('台', '臺'));
-    const votes = {};
-    for (const reported of entry?.candidate || []) {
-      const candidate = county.candidates.find(person => person.number === Number(reported.number) && person.name === reported.name);
-      const tally = reported.list?.find(item => item.source === '東森');
-      if (candidate && Number.isSafeInteger(tally?.votes) && tally.votes >= 0) votes[candidate.number] = tally.votes;
-    }
-    const available = Object.values(votes).some(value => value > 0);
-    return [county.code, { code: county.code, votes, elected: {}, available, fresh: available, checkedAt, updatedAt: available ? checkedAt : null, sourceUrl: EARLY_TALLY_URL, sourceKind: 'etnews-via-udn', reportedCandidateCount: Object.keys(votes).length }];
-  }));
-}
-
 async function getResults() {
   if (!cached) {
     try {
@@ -102,28 +78,16 @@ async function getResults() {
     for (let i = 0; i < counties.length; i += 5) {
       results.push(...await Promise.all(counties.slice(i, i + 5).map(fetchCounty)));
     }
-    let earlyTallies = new Map();
-    let earlyTallyError = null;
-    if (results.some(race => !race.available)) {
-      try { earlyTallies = await fetchEarlyTallies(counties); }
-      catch (error) { earlyTallyError = String(error); }
-    }
     const previous = new Map((cached?.races || []).map(race => [race.code, race]));
     const merged = results.map(race => {
-      const early = earlyTallies.get(race.code);
-      const officialTotal = Object.values(race.votes).reduce((sum, value) => sum + value, 0);
-      const earlyTotal = Object.values(early?.votes || {}).reduce((sum, value) => sum + value, 0);
-      if (race.available && officialTotal >= earlyTotal) return race;
-      if (early?.available) return early;
       if (race.available) return race;
       const earlier = previous.get(race.code);
-      return earlier?.available
+      return earlier?.available && earlier.sourceKind === 'cec'
         ? { ...earlier, fresh: false, checkedAt: race.checkedAt, httpStatus: race.httpStatus, error: race.error || null }
         : race;
     });
     cached = {
-      source: `${CEC}; ${EARLY_TALLY_PAGE}`,
-      earlyTallyError,
+      source: CEC,
       checkedAt: new Date().toISOString(),
       pollIntervalMs: POLL_MS,
       races: merged,

@@ -6,6 +6,7 @@ import './style.css';
 import './taiwan-theme.css';
 
 const CEC_URL = 'https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html';
+const SETN_LIVE_URL = 'https://www.youtube.com/embed/QWMgO9PlLKs?autoplay=1&mute=1';
 const BASE = import.meta.env.BASE_URL;
 const STATIC_SITE = import.meta.env.PROD;
 const CHECK_MS = 15_000;
@@ -111,7 +112,7 @@ function mountShell() {
         </aside>
         <section class="map-stage" aria-label="Interactive three-dimensional Taiwan election map">
           <div class="map-atmosphere"></div><div class="map-grid"></div><div id="mapCanvas"></div><div id="mapLabels"></div>
-          <div class="map-topline"><div class="map-heading"><span class="eyebrow">01 / THE MAP <span>·</span> 選舉地圖</span><h2>Taiwan, in focus<span>.</span></h2><p id="mapSubtitle">Drag to pan · right drag to rotate · scroll to zoom</p></div><button id="mobileList" class="mobile-list-btn">${icon('menu')} Counties / 縣市</button></div>
+          <div class="map-topline"><div class="map-heading"><span class="eyebrow">01 / THE MAP <span>·</span> 選舉地圖</span><h2>Taiwan, in focus<span>.</span></h2><p id="mapSubtitle">Drag to pan · right drag to rotate · scroll to zoom</p><button id="watchSetn" class="setn-watch" type="button"><span class="setn-watch-dot"></span> WATCH SETN LIVE <span>觀看三立即時報票</span></button></div><button id="mobileList" class="mobile-list-btn">${icon('menu')} Counties / 縣市</button></div>
           <div class="map-compass"><span>N</span><div class="compass-star"></div><span>S</span></div>
           <div class="map-controls"><button id="zoomIn" aria-label="Zoom in">${icon('plus')}</button><button id="zoomOut" aria-label="Zoom out">${icon('minus')}</button><span></span><button id="resetView" aria-label="Reset map view">${icon('reset')}</button></div>
           <button id="mobileResults" class="mobile-results-btn" type="button">RESULTS <span>選情</span> ↓</button>
@@ -120,6 +121,7 @@ function mountShell() {
         <aside class="right-rail"><div class="race-card panel" id="raceCard"></div><div class="seats-card panel" id="seatsCard"></div></aside>
       </main>
       <footer class="footer"><span>FORMOSA / 2026</span><span id="footerStatus">Source: Central Election Commission · 資料來源：中央選舉委員會</span><a href="${CEC_URL}" target="_blank" rel="noopener noreferrer">VIEW OFFICIAL RESULTS ${icon('arrow',14)}</a></footer>
+      <dialog id="setnDialog" class="setn-dialog"><div class="setn-dialog-head"><div><strong>三立 LIVE · SETN election broadcast</strong><small>畫面票數由三立標示為候選人自行計票；地圖採中選會數據。</small></div><button id="closeSetn" type="button" aria-label="Close SETN live broadcast">${icon('close',18)}</button></div><div class="setn-video"><iframe id="setnFrame" title="SETN 2026 election live broadcast" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a href="https://live.setn.com/live/4696" target="_blank" rel="noopener noreferrer">Open on SETN / 前往三立直播 ${icon('arrow',14)}</a></dialog>
     </div>`;
   document.querySelector('.brand').innerHTML = `<div class="taiwan-seal" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M20 4c2 3 2 5 1 7l2 3-2 4 1 3-3 3-1 5-3 3-2-2 1-5-2-3 2-3-1-4 3-3 1-5z" fill="currentColor"/></svg></div><div class="brand-word">臺灣開票<small>TAIWAN VOTES · 2026</small></div>`;
   document.querySelector('.topbar-center').innerHTML = '<span class="topbar-kicker">11.28 · 2026 <i></i> 九合一地方選舉</span><strong>22 縣市首長選舉 <span>/</span> 22 local races</strong>';
@@ -135,6 +137,9 @@ function mountShell() {
   document.querySelector('#search').addEventListener('input', e => { state.search = e.target.value.trim().toLowerCase(); renderCountyList(); });
   document.querySelector('#mobileList').addEventListener('click', () => document.querySelector('#sidebar').classList.add('open'));
   document.querySelector('#mobileResults').addEventListener('click', showMobileResults);
+  document.querySelector('#watchSetn').addEventListener('click', () => { document.querySelector('#setnFrame').src = SETN_LIVE_URL; document.querySelector('#setnDialog').showModal(); });
+  document.querySelector('#closeSetn').addEventListener('click', () => document.querySelector('#setnDialog').close());
+  document.querySelector('#setnDialog').addEventListener('close', () => { document.querySelector('#setnFrame').removeAttribute('src'); });
   document.querySelector('#closeList').addEventListener('click', () => document.querySelector('#sidebar').classList.remove('open'));
   document.querySelector('#resetView').addEventListener('click', resetView);
   document.querySelector('#zoomIn').addEventListener('click', () => zoom(0.8));
