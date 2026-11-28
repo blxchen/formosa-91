@@ -1,0 +1,583 @@
+[
+  {
+    "code": "63000",
+    "zh": "臺北市",
+    "en": "Taipei City",
+    "candidates": [
+      {
+        "number": 1,
+        "name": "郭璽",
+        "party": "台灣麻將最大黨"
+      },
+      {
+        "number": 2,
+        "name": "林志成",
+        "party": "無黨籍及未經政黨推薦"
+      },
+      {
+        "number": 3,
+        "name": "沈伯洋",
+        "party": "民主進步黨"
+      },
+      {
+        "number": 4,
+        "name": "蕭文乾",
+        "party": "臺灣SoR無法黨"
+      },
+      {
+        "number": 5,
+        "name": "蔣萬安",
+        "party": "中國國民黨"
+      },
+      {
+        "number": 6,
+        "name": "唐新民",
+        "party": "三勢團結促進聯盟"
+      }
+    ],
+    "source": "https://vote.cec.gov.tw/2026-local/zh-TW/CC/63000000000000000.html"
+  },
+  {
+    "code": "65000",
+    "zh": "新北市",
+    "en": "New Taipei City",
+    "candidates": [
+      {
+        "number": 1,
+        "name": "蘇巧慧",
+        "party": "民主進步黨"
+      },
+      {
+        "number": 2,
+        "name": "蘇輝湟",
+        "party": "無黨籍及未經政黨推薦"
+      },
+      {
+        "number": 3,
+        "name": "李四川",
+        "party": "中國國民黨"
+      }
+    ],
+    "source": "https://vote.cec.gov.tw/2026-local/zh-TW/CC/65000000000000000.html"
+  },
+  {
+    "code": "68000",
+    "zh": "桃園市",
+    "en": "Taoyuan City",
+    "candidates": [
+      {
+        "number": 1,
+        "name": "黃世杰",
+        "party": "民主進步黨"
+      },
+      {
+        "number": 2,
+        "name": "張善政",
+        "party": "中國國民黨"
+      }
+    ],
+    "source": "https://vote.cec.gov.tw/2026-local/zh-TW/CC/68000000000000000.html"
+  },
+  {
+    "code": "66000",
+    "zh": "臺中市",
+    "en": "Taichung City",
+    "candidates": [
+      {
+        "number": 1,
+        "name": "何欣純",
+        "party": "民主進步黨"
+      },
+      {
+        "number": 2,
+        "name": "洪麗華",
+        "party": "司法正義黨"
+      },
+      {
+        "number": 3,
+        "name": "江啟臣",
+        "party": "中國國民黨"
+      }
+    ],
+    "source": "https://vote.cec.gov.tw/2026-local/zh-TW/CC/66000000000000000.html"
+  },
+  {
+    "code": "67000",
+    "zh": "臺南市",
+    "en": "Tainan City",
+    "candidates": [
+      {
+        "number": 1,
+        "name": "蕭燐洪",
+        "party": "臺灣SoR無法黨"
+      },
+      {
+        "number": 2,
+        "name": "謝龍介",
+        "party": "中國國民黨"
+      },
+      {
+        "number": 3,
+        "name": "陳亭妃",
+        "party": "民主進步黨"
+      },
+      {
+        "number": 4,
+        "name": "葉人文",
+        "party": "無黨籍及未經政黨推薦"
+      }
+    ],
+    "source": "https://vote.cec.gov.tw/2026-local/zh-TW/CC/67000000000000000.html"
+  },
+  {
+    "code": "64000",
+    "zh": "高雄市",
+    "en": "Kaohsiung City",
+    "candidates": [
+      {
+        "number": 1,
+        "name": "張靜",
+        "party": "司法改革黨"
+      },
+      {
+        "number": 2,
+        "name": "王肇民",
+        "party": "無黨籍及未經政黨推薦"
+      },
+      {
+        "number": 3,
+        "name": "柯志恩",
+        "party": "中國國民黨"
+      },
+      {
+        "number": 4,
+        "name": "洪方隆",
+        "party": "無黨籍及未經政黨推薦"
+      },
+      {
+        "number": 5,
+        "name": "賴瑞隆",
+        "party": "民主進步黨"
+      }
+    ],
+    "source": "https://vote.cec.gov.tw/2026-local/zh-TW/CC/64000000000000000.html"
+  },
+  {
+    "code": "10004",
+    "zh": "新竹縣",
+    "en": "Hsinchu County",
+    "candidates": [
+      {
+        "number": 1,
+        "name": "鄭朝方",
+        "party": "民主進步黨"
+      },
+      {
+        "number": 2,
+        "name": "徐欣瑩",
+        "party": "中國國民黨"
+      },
+      {
+        "number": 3,
+        "name": "朱定瑀",
+        "party": "無黨籍及未經政黨推薦"
+      }
+    ],
+    "source": "https://vote.cec.gov.tw/2026-local/zh-TW/CC/10004000000000000.html"
+  },
+  {
+    "code": "10005",
+    "zh": "苗栗縣",
+    "en": "Miaoli County",
+    "candidates": [
+      {
+        "number": 1,
+        "name": "陳品安",
+        "party": "民主進步黨"
+      },
+      {
+        "number": 2,
+        "name": "鍾東錦",
+        "party": "中國國民黨"
+      }
+    ],
+    "source": "https://vote.cec.gov.tw/2026-local/zh-TW/CC/10005000000000000.html"
+  },
+  {
+    "code": "10007",
+    "zh": "彰化縣",
+    "en": "Changhua County",
+    "candidates": [
+      {
+        "number": 1,
+        "name": "陳素月",
+        "party": "民主進步黨"
+      },
+      {
+        "number": 2,
+        "name": "魏平政",
+        "party": "中國國民黨"
+      },
+      {
+        "number": 3,
+        "name": "邱建富",
+        "party": "無黨籍及未經政黨推薦"
+      },
+      {
+        "number": 4,
+        "name": "陳重嘉",
+        "party": "無黨籍及未經政黨推薦"
+      }
+    ],
+    "source": "https://vote.cec.gov.tw/2026-local/zh-TW/CC/10007000000000000.html"
+  },
+  {
+    "code": "10008",
+    "zh": "南投縣",
+    "en": "Nantou County",
+    "candidates": [
+      {
+        "number": 1,
+        "name": "許淑華",
+        "party": "中國國民黨"
+      },
+      {
+        "number": 2,
+        "name": "温世政",
+        "party": "民主進步黨"
+      }
+    ],
+    "source": "https://vote.cec.gov.tw/2026-local/zh-TW/CC/10008000000000000.html"
+  },
+  {
+    "code": "10009",
+    "zh": "雲林縣",
+    "en": "Yunlin County",
+    "candidates": [
+      {
+        "number": 1,
+        "name": "吳炳輝",
+        "party": "無黨籍及未經政黨推薦"
+      },
+      {
+        "number": 2,
+        "name": "張嘉郡",
+        "party": "中國國民黨"
+      },
+      {
+        "number": 3,
+        "name": "劉建國",
+        "party": "民主進步黨"
+      },
+      {
+        "number": 4,
+        "name": "林佳瑜",
+        "party": "無黨籍及未經政黨推薦"
+      }
+    ],
+    "source": "https://vote.cec.gov.tw/2026-local/zh-TW/CC/10009000000000000.html"
+  },
+  {
+    "code": "10010",
+    "zh": "嘉義縣",
+    "en": "Chiayi County",
+    "candidates": [
+      {
+        "number": 1,
+        "name": "吳品叡",
+        "party": "無黨籍及未經政黨推薦"
+      },
+      {
+        "number": 2,
+        "name": "蔡易餘",
+        "party": "民主進步黨"
+      }
+    ],
+    "source": "https://vote.cec.gov.tw/2026-local/zh-TW/CC/10010000000000000.html"
+  },
+  {
+    "code": "10013",
+    "zh": "屏東縣",
+    "en": "Pingtung County",
+    "candidates": [
+      {
+        "number": 1,
+        "name": "蘇清泉",
+        "party": "中國國民黨"
+      },
+      {
+        "number": 2,
+        "name": "周春米",
+        "party": "民主進步黨"
+      }
+    ],
+    "source": "https://vote.cec.gov.tw/2026-local/zh-TW/CC/10013000000000000.html"
+  },
+  {
+    "code": "10002",
+    "zh": "宜蘭縣",
+    "en": "Yilan County",
+    "candidates": [
+      {
+        "number": 1,
+        "name": "林國漳",
+        "party": "民主進步黨"
+      },
+      {
+        "number": 2,
+        "name": "陳宏毅",
+        "party": "無黨籍及未經政黨推薦"
+      },
+      {
+        "number": 3,
+        "name": "吳宗憲",
+        "party": "中國國民黨"
+      },
+      {
+        "number": 4,
+        "name": "劉燦輝",
+        "party": "無黨籍及未經政黨推薦"
+      },
+      {
+        "number": 5,
+        "name": "楊鉯婷",
+        "party": "無黨籍及未經政黨推薦"
+      }
+    ],
+    "source": "https://vote.cec.gov.tw/2026-local/zh-TW/CC/10002000000000000.html"
+  },
+  {
+    "code": "10015",
+    "zh": "花蓮縣",
+    "en": "Hualien County",
+    "candidates": [
+      {
+        "number": 1,
+        "name": "魏嘉賢",
+        "party": "無黨籍及未經政黨推薦"
+      },
+      {
+        "number": 2,
+        "name": "張峻",
+        "party": "無黨籍及未經政黨推薦"
+      },
+      {
+        "number": 3,
+        "name": "游淑貞",
+        "party": "中國國民黨"
+      },
+      {
+        "number": 4,
+        "name": "羅佩秦",
+        "party": "台灣工黨"
+      }
+    ],
+    "source": "https://vote.cec.gov.tw/2026-local/zh-TW/CC/10015000000000000.html"
+  },
+  {
+    "code": "10014",
+    "zh": "臺東縣",
+    "en": "Taitung County",
+    "candidates": [
+      {
+        "number": 1,
+        "name": "李吳穎智",
+        "party": "無黨籍及未經政黨推薦"
+      },
+      {
+        "number": 2,
+        "name": "陳瑩",
+        "party": "民主進步黨"
+      },
+      {
+        "number": 3,
+        "name": "王志偉",
+        "party": "無黨籍及未經政黨推薦"
+      },
+      {
+        "number": 4,
+        "name": "吳秀華",
+        "party": "中國國民黨"
+      }
+    ],
+    "source": "https://vote.cec.gov.tw/2026-local/zh-TW/CC/10014000000000000.html"
+  },
+  {
+    "code": "10016",
+    "zh": "澎湖縣",
+    "en": "Penghu County",
+    "candidates": [
+      {
+        "number": 1,
+        "name": "許智富",
+        "party": "無黨籍及未經政黨推薦"
+      },
+      {
+        "number": 2,
+        "name": "周倪安",
+        "party": "台聯黨"
+      },
+      {
+        "number": 3,
+        "name": "葉竹林",
+        "party": "無黨籍及未經政黨推薦"
+      },
+      {
+        "number": 4,
+        "name": "吳淑瑾",
+        "party": "民主進步黨"
+      },
+      {
+        "number": 5,
+        "name": "陳振中",
+        "party": "中國國民黨"
+      },
+      {
+        "number": 6,
+        "name": "陳盡川",
+        "party": "無黨籍及未經政黨推薦"
+      }
+    ],
+    "source": "https://vote.cec.gov.tw/2026-local/zh-TW/CC/10016000000000000.html"
+  },
+  {
+    "code": "09020",
+    "zh": "金門縣",
+    "en": "Kinmen County",
+    "candidates": [
+      {
+        "number": 1,
+        "name": "張國威",
+        "party": "無黨籍及未經政黨推薦"
+      },
+      {
+        "number": 2,
+        "name": "李文良",
+        "party": "無黨籍及未經政黨推薦"
+      },
+      {
+        "number": 3,
+        "name": "洪和成",
+        "party": "無黨籍及未經政黨推薦"
+      },
+      {
+        "number": 4,
+        "name": "張火木",
+        "party": "無黨籍及未經政黨推薦"
+      },
+      {
+        "number": 5,
+        "name": "陳玉珍",
+        "party": "中國國民黨"
+      },
+      {
+        "number": 6,
+        "name": "梁文韜",
+        "party": "無黨籍及未經政黨推薦"
+      },
+      {
+        "number": 7,
+        "name": "黃世團",
+        "party": "無黨籍及未經政黨推薦"
+      }
+    ],
+    "source": "https://vote.cec.gov.tw/2026-local/zh-TW/CC/09020000000000000.html"
+  },
+  {
+    "code": "09007",
+    "zh": "連江縣",
+    "en": "Lienchiang County",
+    "candidates": [
+      {
+        "number": 1,
+        "name": "王忠銘",
+        "party": "中國國民黨"
+      },
+      {
+        "number": 2,
+        "name": "曹爾元",
+        "party": "無黨籍及未經政黨推薦"
+      }
+    ],
+    "source": "https://vote.cec.gov.tw/2026-local/zh-TW/CC/09007000000000000.html"
+  },
+  {
+    "code": "10017",
+    "zh": "基隆市",
+    "en": "Keelung City",
+    "candidates": [
+      {
+        "number": 1,
+        "name": "童子瑋",
+        "party": "民主進步黨"
+      },
+      {
+        "number": 2,
+        "name": "魏造文",
+        "party": "無黨籍及未經政黨推薦"
+      },
+      {
+        "number": 3,
+        "name": "謝國樑",
+        "party": "中國國民黨"
+      }
+    ],
+    "source": "https://vote.cec.gov.tw/2026-local/zh-TW/CC/10017000000000000.html"
+  },
+  {
+    "code": "10018",
+    "zh": "新竹市",
+    "en": "Hsinchu City",
+    "candidates": [
+      {
+        "number": 1,
+        "name": "高虹安",
+        "party": "無黨籍及未經政黨推薦"
+      },
+      {
+        "number": 2,
+        "name": "何志勇",
+        "party": "無黨籍及未經政黨推薦"
+      },
+      {
+        "number": 3,
+        "name": "莊競程",
+        "party": "民主進步黨"
+      }
+    ],
+    "source": "https://vote.cec.gov.tw/2026-local/zh-TW/CC/10018000000000000.html"
+  },
+  {
+    "code": "10020",
+    "zh": "嘉義市",
+    "en": "Chiayi City",
+    "candidates": [
+      {
+        "number": 1,
+        "name": "王義成",
+        "party": "無黨籍及未經政黨推薦"
+      },
+      {
+        "number": 2,
+        "name": "陳愷璜",
+        "party": "無黨籍及未經政黨推薦"
+      },
+      {
+        "number": 3,
+        "name": "張啓楷",
+        "party": "台灣民眾黨"
+      },
+      {
+        "number": 4,
+        "name": "王美惠",
+        "party": "民主進步黨"
+      },
+      {
+        "number": 5,
+        "name": "黃宏成台灣阿成世界偉人財神總統",
+        "party": "無黨籍及未經政黨推薦"
+      }
+    ],
+    "source": "https://vote.cec.gov.tw/2026-local/zh-TW/CC/10020000000000000.html"
+  }
+]

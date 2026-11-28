@@ -1,0 +1,123 @@
+:root{color:#f8f2e7;background:#0b2635}
+.site-shell{background:#0b2635}
+.topbar{height:92px;flex-basis:92px;background:#faf5eb;color:#173544;border-top:5px solid #c94743;border-bottom:1px solid #d9d0bf;box-shadow:0 4px 24px #071a2430}
+.brand{gap:12px}
+.taiwan-seal{width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;color:#fff7ea;background:#ca4946;box-shadow:0 0 0 4px #ca49461c,inset 0 0 0 1px #e7a49c}
+.taiwan-seal svg{width:29px;height:29px;transform:rotate(15deg)}
+.brand-word{font:800 20px/1.1 'Noto Sans TC',sans-serif;letter-spacing:.06em;color:#173544;white-space:nowrap}
+.brand-word small{display:block;margin-top:5px;color:#b44c47;font:800 8px/1 'Manrope',sans-serif;letter-spacing:.16em}
+.topbar-kicker{color:#b94340;letter-spacing:.12em}
+.topbar-kicker i{background:#c94743}
+.topbar-center strong{color:#173544;font-weight:800}
+.topbar-center strong span{color:#b7afa2}
+.topbar-time{border-left-color:#ddd3c5}
+.topbar-time span{color:#8d776b}
+.topbar-time strong{color:#173544}
+.live-badge{border-radius:100px;border-color:#ded5c8;background:#f3ede2;color:#756c65;letter-spacing:.06em}
+.live-badge.live{border-color:#e2a5a1;background:#fbe6df;color:#a63034}
+.live-badge.final{border-color:#b7d2bd;background:#e5f4e9;color:#286c4c}
+.live-badge.partial{border-color:#d7bd89;background:#fff2d5;color:#8d6419}
+.live-badge.error{border-color:#dfafa5;background:#fbe7e4;color:#a3443e}
+.live-pulse{background:#a99a85;box-shadow:0 0 0 4px #a99a8525}
+.live .live-pulse{background:#d34d49;box-shadow:0 0 0 4px #d34d4920}
+.dashboard{grid-template-columns:300px minmax(0,1fr) 382px}
+.sidebar{background:#0e2a39;border-right-color:#254454}
+.sidebar:before{content:'';height:4px;background:linear-gradient(90deg,#c94541 0 36%,#f0d5b2 36% 65%,#174a5c 65%);display:block}
+.sidebar-head{padding-top:27px}
+.eyebrow,.panel-tag{color:#e2aa90;letter-spacing:.11em}
+.eyebrow span,.panel-tag span{color:#8ca9a8}
+.sidebar h1{font:800 clamp(26px,2.2vw,34px)/1.32 'Noto Sans TC',sans-serif;letter-spacing:.02em;margin:18px 0 10px}
+.sidebar h1 em{color:#f19f82;font-style:normal}
+.sidebar-head p{color:#a9b9b7;font-size:11px}
+.search-box{background:#153647;border-color:#365768;color:#8fb0b7;border-radius:9px}
+.search-box:focus-within{border-color:#e9a391}
+.county-list{border-top-color:#31505b}
+.county-row{border-bottom-color:#294450}
+.county-row:hover,.county-row.active{background:#1a3e4e}
+.county-row.active{box-shadow:inset 4px 0 #d4564b}
+.county-names strong{font-size:12px;color:#f3f0e8}
+.county-names small{color:#9eb5b6}
+.sidebar-foot{background:#143445;border-top-color:#365564}
+.mini-signal{background:#db6258;box-shadow:0 0 0 4px #db625825}
+.sidebar-foot a{color:#e6a38a}
+.map-stage{background:radial-gradient(ellipse 70% 80% at 53% 47%,#246174 0%,#124052 53%,#0a2a3b 100%)}
+.map-atmosphere{background:radial-gradient(circle at 50% 53%,#77bcc01e 0%,transparent 54%),radial-gradient(circle at 10% 90%,#aec9bd18 0%,transparent 38%)}
+.map-grid{opacity:.2;background-size:68px 68px}
+.map-heading h2{font:800 clamp(26px,2.8vw,39px)/1.1 'Noto Sans TC',sans-serif;letter-spacing:.02em;color:#fff7e9;margin-bottom:5px}
+.map-heading h2 span,.seats-head h3 span,.race-header h3 span{color:#db6258}
+.map-english{font:800 9px 'Manrope',sans-serif;letter-spacing:.18em;color:#e6aa8e;margin-bottom:10px}
+.map-heading p{color:#c0d5d2}
+.map-label{color:#fff9ec;text-shadow:0 2px 8px #082834,0 0 15px #082834}
+.map-label.selected,.map-label.selected small{color:#ffbd9e}
+.compass-star{background:linear-gradient(#de6c59 50%,#83abb0 50%)}
+.map-controls{background:#fff8eced;border-color:#e2c5ae}
+.map-controls button{color:#264c59}
+.map-controls button:hover{background:#eedace;color:#ad413b}
+.map-controls>span{background:#d5c7b9}
+.map-legend{background:#fff8eceb;border-color:#e8d9c6;box-shadow:0 16px 30px #031b2860;color:#254453}
+.legend-title{color:#a9443e}
+.legend-title span{color:#8c776f}
+.legend-items>span{color:#284751}
+.legend-items small{color:#7d8582}
+.legend-gradient{border-top-color:#ded1c3;color:#827872}
+.map-hint{color:#d7e7df}
+.right-rail{background:#e9e2d5;border-left-color:#d4cbbd}
+.panel{background:#fffaf1;border-color:#d8cec0;color:#203b47;box-shadow:0 12px 28px #39515a1a;border-radius:16px}
+.panel-tag{color:#b54440}
+.panel-tag span{color:#8f877d}
+.race-empty-art .orbit{border-color:#c99583}
+.orbit-center{background:#f7e2d7;color:#b7443e}
+.race-card>h3,.seats-head h3{color:#203b47}
+.race-card>p{color:#65737a}
+.race-card>p.tc{color:#86766c}
+.race-empty-footer,.race-source,.seat-foot{border-top-color:#e2d8c9;color:#817d74}
+.race-location{color:#aa4c42}
+.race-location i,.race-header p span{color:#bcafa0}
+.race-header p,.race-count small{color:#7e898b}
+.race-count{color:#294a57}
+.race-progress{background:#f5eee3;border-color:#e7d7c8}
+.race-progress span{color:#a7443c}
+.race-progress strong{color:#314f59}
+.progress-line,.candidate-bar{background:#e3d8cd}
+.candidate-label{color:#806f66}
+.candidate-label small{color:#9e8e83}
+.candidate-list{scrollbar-color:#cdb8a7 transparent}
+.candidate{border-top-color:#e4d9c9}
+.candidate:first-child{border-top-color:#d9c1ac}
+.candidate-leading .candidate-person strong{color:#a43f3c}
+.candidate-person strong,.candidate-score strong{color:#203b47}
+.candidate-person small,.candidate-score small{color:#7f8a8c}
+.ballot-no{border-color:#d8c8b5;color:#8a6f64}
+.candidate-party{color:#485f63}
+.candidate-party span{color:#7d8b8b}
+.candidate-party b{color:#aa403b}
+.race-source:hover{color:#a9443e}
+.seats-head p{color:#79817d}
+.seat-count strong{color:#294957}
+.seat-count strong span{color:#9c9c96}
+.seat-count small{color:#a8473f}
+.seat-rule{opacity:.9}
+.seat-table-head{color:#857a70}
+.seat-row{border-top-color:#e5dac9}
+.party-cell strong{color:#294651}
+.party-cell strong span{color:#5f6f70}
+.party-cell small{color:#87908a}
+.seat-row>b{color:#344e58}
+.seat-row>b.after-count{color:#b8433d}
+.delta.muted{color:#a2a099}
+.delta.positive{color:#267a55}
+.delta.negative{color:#ba5449}
+.party-leader{color:#87766c}
+.party-leader strong{color:#4f6569}
+.party-leader em{color:#87918d}
+.party-swing{color:#37724f}
+.party-swing b{color:#267a55}
+.party-swing span,.party-swing span b{color:#bb554b}
+.seat-foot-dot{background:#cc554b}
+.footer{background:#f6f0e6;border-top-color:#ded4c7;color:#796d67}
+.footer>span:first-child,.footer a{color:#b3443e}
+.footer a:hover{color:#672a29}
+@media(max-width:1350px){.dashboard{grid-template-columns:270px minmax(0,1fr) 340px}}
+@media(max-width:1050px){.dashboard{grid-template-columns:240px minmax(0,1fr) 300px}.brand-word{font-size:17px}}
+@media(max-width:800px){.topbar{height:70px;flex-basis:70px}.taiwan-seal{width:34px;height:34px;flex-basis:34px}.brand-word{font-size:16px}.brand-word small{font-size:7px}.sidebar{inset:70px 0 0 auto}.right-rail{background:#e9e2d5;border-top-color:#d4cbbd}.mobile-list-btn{background:#fff8ec;border-color:#dfc3ac;color:#91443e}}
+@media(max-width:600px){.map-heading h2{font-size:24px}.map-english{font-size:7px}.footer{font-size:7px}}
