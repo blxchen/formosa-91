@@ -15,7 +15,7 @@ Open the address printed by Vite. The development server provides the `/api/resu
 
 ## GitHub Pages
 
-The project is configured for `https://blxchen.github.io/formosa-91/`. The [Pages workflow](.github/workflows/pages.yml) builds and deploys on pushes to `main`, on manual dispatch, and every five minutes during election day and counting night (08:00–04:55 Taiwan time). Each deployment runs `scripts/build-results.mjs`, which reads the CEC and embeds the latest published snapshot in `results.json`. It retains county counts from the previous Pages deployment when a CEC request fails.
+The project is configured for `https://blxchen.github.io/formosa-91/`. The [Pages workflow](.github/workflows/pages.yml) builds and deploys on pushes to `main`, on manual dispatch, and every five minutes during election day and counting night (08:02–04:57 Taiwan time). Each deployment runs `scripts/build-results.mjs`, which reads the CEC and embeds the latest published snapshot in `results.json`. It retains county counts from the previous Pages deployment when a CEC request fails.
 
 GitHub Pages is static. Its data cannot update every 30 seconds or after every ballot; scheduled Actions have a five-minute minimum and can run late. The site shows when the CEC was last checked and flags overdue data. After the election-night schedule ends, the published snapshot remains until another push or manual workflow run.
 

@@ -200,7 +200,8 @@ async function refreshResults() {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     state.results = new Map((data.races || []).map(r => [r.code,r]));
-    if (data.freshRaces > 0) state.lastGoodAt = data.checkedAt;
+    const confirmedTimes = (data.races || []).map(race => race.updatedAt).filter(Boolean);
+    if (confirmedTimes.length) state.lastGoodAt = confirmedTimes.sort().at(-1);
     const allFinal = data.races?.length === 22 && data.races.every(race => Object.values(race.elected || {}).some(Boolean));
     const overdue = STATIC_SITE && !allFinal && Date.now() - new Date(data.checkedAt).getTime() > 12 * 60_000;
     const status = allFinal ? 'final' : data.available ? (data.staleRaces > 0 || overdue ? 'partial' : 'live') : data.sourceErrors > 0 || overdue ? 'error' : 'waiting';
