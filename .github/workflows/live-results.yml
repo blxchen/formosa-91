@@ -36,7 +36,11 @@ jobs:
           start=$(date +%s)
           while [ "$(($(date +%s) - start))" -lt 260 ]; do
             node scripts/build-results.mjs
-            git add public/results.json
+            slot=$(($(date +%s) / 30))
+            mkdir -p public/live
+            cp public/results.json "public/live/${slot}.json"
+            cp public/results.json "public/live/$((slot + 1)).json"
+            git add public/results.json public/live
             if ! git diff --cached --quiet; then
               git commit -m "Refresh election results"
               git push origin HEAD:live-data

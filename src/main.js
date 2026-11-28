@@ -11,6 +11,7 @@ const BASE = import.meta.env.BASE_URL;
 const STATIC_SITE = import.meta.env.PROD;
 const CHECK_MS = 15_000;
 const LIVE_RESULTS_URL = 'https://raw.githubusercontent.com/blxchen/formosa-91/live-data/public/results.json';
+const LIVE_BUCKET_URL = 'https://raw.githubusercontent.com/blxchen/formosa-91/live-data/public/live';
 const COUNT_START = Date.parse('2026-11-28T16:00:00+08:00');
 const partyInfo = {
   KMT: { zh: '中國國民黨', en: 'Kuomintang', short: 'KMT', color: '#3b83d0', before: 14, leaderZh: '鄭麗文', leaderEn: 'Cheng Li-wun', logo: `${BASE}logos/kmt.png` },
@@ -219,10 +220,19 @@ async function refreshResults() {
     let response;
     if (STATIC_SITE) {
       try {
-        response = await fetch(`${LIVE_RESULTS_URL}?t=${Date.now()}`, { cache:'no-store', signal:AbortSignal.timeout(15_000) });
-        if (!response.ok) throw new Error(`Live feed HTTP ${response.status}`);
+        const slot = Math.floor(Date.now() / 30_000);
+        for (let offset = 0; offset < 6; offset++) {
+          const candidate = await fetch(`${LIVE_BUCKET_URL}/${slot - offset}.json`, { cache:'no-store', signal:AbortSignal.timeout(8_000) });
+          if (candidate.ok) { response = candidate; break; }
+        }
+        if (!response) throw new Error('No recent live snapshot');
       } catch {
-        response = await fetch(`${BASE}results.json?t=${Date.now()}`, { cache:'no-store', signal:AbortSignal.timeout(15_000) });
+        try {
+          response = await fetch(LIVE_RESULTS_URL, { cache:'no-store', signal:AbortSignal.timeout(15_000) });
+          if (!response.ok) throw new Error(`Live feed HTTP ${response.status}`);
+        } catch {
+          response = await fetch(`${BASE}results.json?t=${Date.now()}`, { cache:'no-store', signal:AbortSignal.timeout(15_000) });
+        }
       }
     } else {
       response = await fetch('/api/results', { cache:'no-store', signal:AbortSignal.timeout(40_000) });
