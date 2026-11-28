@@ -102,7 +102,7 @@ function mountShell() {
       <header class="topbar">
         <div class="brand"><div class="brand-mark"><span></span><span></span><span></span></div><div class="brand-word">FORMOSA<span class="brand-dot">.</span></div><div class="brand-rule"></div><span class="brand-sub">TAIWAN ELECTIONS<br>臺灣選舉</span></div>
         <div class="topbar-center"><span class="topbar-kicker">2026 LOCAL ELECTIONS <i></i> 115 年九合一選舉</span><strong>Election night <span>/</span> 開票之夜</strong></div>
-        <div class="topbar-right"><div id="liveBadge" class="live-badge waiting"><span class="live-pulse"></span><span>CHECKING CEC</span></div><div class="topbar-time"><span>TAIWAN TIME · 臺灣時間</span><strong id="clock">--:--:--</strong></div></div>
+        <div class="topbar-right"><div id="liveBadge" class="live-badge waiting"><span class="live-pulse"></span><span>CHECKING RESULTS · 讀取票數中</span></div><div class="topbar-time"><span>TAIWAN TIME · 臺灣時間</span><strong id="clock">--:--:--</strong></div></div>
       </header>
       <main class="dashboard">
         <aside class="sidebar" id="sidebar">
@@ -123,7 +123,7 @@ function mountShell() {
         <aside class="right-rail"><div class="race-card panel" id="raceCard"></div><div class="seats-card panel" id="seatsCard"></div></aside>
       </main>
       <footer class="footer"><span>FORMOSA / 2026</span><span id="footerStatus">Source: Central Election Commission · 資料來源：中央選舉委員會</span><a href="${CEC_URL}" target="_blank" rel="noopener noreferrer">VIEW OFFICIAL RESULTS ${icon('arrow',14)}</a></footer>
-      <dialog id="setnDialog" class="setn-dialog"><div class="setn-dialog-head"><div><strong>三立 LIVE · SETN election broadcast</strong><small>三立使用獨立計票來源，票數可能與地圖所標示的東森／中選會數據不同。</small></div><button id="closeSetn" type="button" aria-label="Close SETN live broadcast">${icon('close',18)}</button></div><div class="setn-video"><iframe id="setnFrame" title="SETN 2026 election live broadcast" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a href="https://live.setn.com/live/4696" target="_blank" rel="noopener noreferrer">Open on SETN / 前往三立直播 ${icon('arrow',14)}</a></dialog>
+      <dialog id="setnDialog" class="setn-dialog"><div class="setn-dialog-head"><div><strong>三立 LIVE · SETN election broadcast</strong><small>SETN uses an independent count; figures may differ from the 東森/CEC map. 三立使用獨立計票來源，票數可能與地圖不同。</small></div><button id="closeSetn" type="button" aria-label="Close SETN live broadcast">${icon('close',18)}</button></div><div class="setn-video"><iframe id="setnFrame" title="SETN 2026 election live broadcast" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a href="https://live.setn.com/live/4696" target="_blank" rel="noopener noreferrer">Open on SETN / 前往三立直播 ${icon('arrow',14)}</a></dialog>
     </div>`;
   document.querySelector('.brand').innerHTML = `<div class="taiwan-seal" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M20 4c2 3 2 5 1 7l2 3-2 4 1 3-3 3-1 5-3 3-2-2 1-5-2-3 2-3-1-4 3-3 1-5z" fill="currentColor"/></svg></div><div class="brand-word">臺灣開票<small>TAIWAN VOTES · 2026</small></div>`;
   document.querySelector('.topbar-center').innerHTML = '<span class="topbar-kicker">11.28 · 2026 <i></i> 九合一地方選舉</span><strong>22 縣市首長選舉 <span>/</span> 22 local races</strong>';
@@ -253,7 +253,7 @@ async function refreshResults() {
     renderCountyList(); renderRaceCard(); renderSeatsCard(); updateMapColors();
   } catch (error) {
     setStatus('error', state.checkedAt);
-    console.warn('CEC results unavailable', error);
+    console.warn('Election results unavailable', error);
   } finally {
     refreshing = false;
   }
