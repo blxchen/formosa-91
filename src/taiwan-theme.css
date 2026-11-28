@@ -54,6 +54,7 @@
 .map-controls button{color:#264c59}
 .map-controls button:hover{background:#eedace;color:#ad413b}
 .map-controls>span{background:#d5c7b9}
+.mobile-results-btn{display:none}
 .map-legend{background:#fff8eceb;border-color:#e8d9c6;box-shadow:0 16px 30px #031b2860;color:#254453}
 .legend-title{color:#a9443e}
 .legend-title span{color:#8c776f}
@@ -119,5 +120,6 @@
 .footer a:hover{color:#672a29}
 @media(max-width:1350px){.dashboard{grid-template-columns:270px minmax(0,1fr) 340px}}
 @media(max-width:1050px){.dashboard{grid-template-columns:240px minmax(0,1fr) 300px}.brand-word{font-size:17px}}
-@media(max-width:800px){.topbar{height:70px;flex-basis:70px}.taiwan-seal{width:34px;height:34px;flex-basis:34px}.brand-word{font-size:16px}.brand-word small{font-size:7px}.sidebar{inset:70px 0 0 auto}.right-rail{background:#e9e2d5;border-top-color:#d4cbbd}.mobile-list-btn{background:#fff8ec;border-color:#dfc3ac;color:#91443e}}
+@media(max-width:800px){.site-shell{height:100dvh}.topbar{height:70px;flex-basis:70px}.taiwan-seal{width:34px;height:34px;flex-basis:34px}.brand-word{font-size:16px}.brand-word small{font-size:7px}.sidebar{inset:70px 0 0 auto}.dashboard{overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}.right-rail{background:#e9e2d5;border-top-color:#d4cbbd;scroll-margin-top:8px}.mobile-list-btn{background:#fff8ec;border-color:#dfc3ac;color:#91443e}.mobile-results-btn{display:flex;align-items:center;justify-content:center;gap:4px;position:absolute;right:12px;bottom:18px;z-index:5;width:92px;height:34px;border:1px solid #e2c5ae;border-radius:8px;background:#fff8ec;color:#9b4740;box-shadow:0 8px 22px #031b2860;font:800 9px 'Manrope','Noto Sans TC',sans-serif;letter-spacing:.04em}.mobile-results-btn span{font-size:9px;letter-spacing:0}}
 @media(max-width:600px){.map-stage{height:70vh;min-height:600px}.map-heading h2{font-size:24px}.map-english{font-size:7px}.footer{font-size:7px}}
+@media(max-width:400px){.map-legend{max-width:calc(100% - 116px)}}

@@ -8,7 +8,8 @@ import './taiwan-theme.css';
 const CEC_URL = 'https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html';
 const BASE = import.meta.env.BASE_URL;
 const STATIC_SITE = import.meta.env.PROD;
-const CHECK_MS = STATIC_SITE ? 60_000 : 30_000;
+const CHECK_MS = 15_000;
+const COUNT_START = Date.parse('2026-11-28T16:00:00+08:00');
 const partyInfo = {
   KMT: { zh: '中國國民黨', en: 'Kuomintang', short: 'KMT', color: '#3b83d0', before: 14, leaderZh: '鄭麗文', leaderEn: 'Cheng Li-wun', logo: `${BASE}logos/kmt.png` },
   DPP: { zh: '民主進步黨', en: 'Democratic Progressive Party', short: 'DPP', color: '#4cac78', before: 5, leaderZh: '賴清德', leaderEn: 'Lai Ching-te', logo: `${BASE}logos/dpp.png` },
@@ -113,6 +114,7 @@ function mountShell() {
           <div class="map-topline"><div class="map-heading"><span class="eyebrow">01 / THE MAP <span>·</span> 選舉地圖</span><h2>Taiwan, in focus<span>.</span></h2><p id="mapSubtitle">Drag to pan · right drag to rotate · scroll to zoom</p></div><button id="mobileList" class="mobile-list-btn">${icon('menu')} Counties / 縣市</button></div>
           <div class="map-compass"><span>N</span><div class="compass-star"></div><span>S</span></div>
           <div class="map-controls"><button id="zoomIn" aria-label="Zoom in">${icon('plus')}</button><button id="zoomOut" aria-label="Zoom out">${icon('minus')}</button><span></span><button id="resetView" aria-label="Reset map view">${icon('reset')}</button></div>
+          <button id="mobileResults" class="mobile-results-btn" type="button">RESULTS <span>選情</span> ↓</button>
           <div class="map-bottom"><div class="map-legend"><div class="legend-title">MAP KEY <span>地圖圖例</span></div><div class="legend-items"><span><i class="legend-dot" style="background:#7c8c8e"></i>Awaiting count <small>尚未開票</small></span><span><i class="legend-dot" style="background:#3b83d0"></i>KMT</span><span><i class="legend-dot" style="background:#4cac78"></i>DPP</span><span><i class="legend-dot" style="background:#44bdc6"></i>TPP</span><span><i class="legend-dot" style="background:#b5bec4"></i>IND</span></div><div class="legend-gradient"><span>Close race / 差距小</span><div></div><span>Wide lead / 差距大</span></div></div><div class="map-hint">${icon('layers',17)} <span>22 official races · 22 場官方選舉</span></div></div>
         </section>
         <aside class="right-rail"><div class="race-card panel" id="raceCard"></div><div class="seats-card panel" id="seatsCard"></div></aside>
@@ -128,10 +130,11 @@ function mountShell() {
   document.querySelector('.map-heading h2').innerHTML = '臺灣選舉地圖<span>。</span>';
   document.querySelector('.map-heading h2').insertAdjacentHTML('afterend', '<div class="map-english">TAIWAN ELECTION ATLAS / 2026</div>');
   document.querySelector('.map-legend .legend-title').innerHTML = '地圖圖例 <span>MAP KEY</span>';
-  document.querySelector('.sidebar-foot small').textContent = STATIC_SITE ? '中選會 · Pages 約每 5 分鐘更新' : '中央選舉委員會 · every 30s / 每 30 秒檢查';
+  document.querySelector('.sidebar-foot small').textContent = STATIC_SITE ? '中選會 · 每 15 秒檢查最新發布' : '中央選舉委員會 · 每 15 秒檢查';
   document.querySelector('.footer > span:first-child').textContent = '臺灣開票 / 2026';
   document.querySelector('#search').addEventListener('input', e => { state.search = e.target.value.trim().toLowerCase(); renderCountyList(); });
   document.querySelector('#mobileList').addEventListener('click', () => document.querySelector('#sidebar').classList.add('open'));
+  document.querySelector('#mobileResults').addEventListener('click', showMobileResults);
   document.querySelector('#closeList').addEventListener('click', () => document.querySelector('#sidebar').classList.remove('open'));
   document.querySelector('#resetView').addEventListener('click', resetView);
   document.querySelector('#zoomIn').addEventListener('click', () => zoom(0.8));
@@ -200,14 +203,14 @@ function setStatus(status, checkedAt) {
   badge.querySelector('span:last-child').textContent = ({ live:'CEC LIVE · 開票中', final:'FINAL · 全部當選', partial:'PARTIAL · 部分延遲', error:'CEC UNAVAILABLE · 連線異常', waiting:'WAITING · 等待開票' })[status] || 'CHECKING CEC';
   const checked = checkedAt ? `${timeString(checkedAt)} TST` : '—';
   const lastGood = state.lastGoodAt ? ` · last confirmed ${timeString(state.lastGoodAt)} TST` : '';
-  document.querySelector('#footerStatus').textContent = `中選會 CEC · checked ${checked}${status === 'partial' || status === 'error' ? lastGood : ''} · ${STATIC_SITE ? 'Pages ~5m publication' : '30s refresh'}`;
-  document.querySelector('#mapSubtitle').textContent = status === 'live' || status === 'final' ? `中選會最新公告 · Last checked ${checked} · Drag to pan` : status === 'partial' || status === 'error' ? `部分資料延遲 · Last confirmed ${timeString(state.lastGoodAt)} TST · Drag to pan` : '等待中選會開票 · Awaiting official count · Drag to pan, right drag to rotate';
+  document.querySelector('#footerStatus').textContent = `中選會 CEC · checked ${checked}${status === 'partial' || status === 'error' ? lastGood : ''} · ${STATIC_SITE ? 'checking for a new Pages snapshot every 15s' : '15s check'}`;
+  document.querySelector('#mapSubtitle').textContent = status === 'live' || status === 'final' ? `中選會最新公告 · Last checked ${checked} · Drag to pan` : status === 'partial' || status === 'error' ? `部分資料延遲 · Last confirmed ${timeString(state.lastGoodAt)} TST · Drag to pan` : `等待中選會開票 · Awaiting official count · Last checked ${checked}`;
 }
 async function refreshResults() {
   if (refreshing) return;
   refreshing = true;
   try {
-    const response = await fetch(STATIC_SITE ? `${BASE}results.json` : '/api/results', { cache:'no-store', signal:AbortSignal.timeout(40_000) });
+    const response = await fetch(STATIC_SITE ? `${BASE}results.json?t=${Date.now()}` : '/api/results', { cache:'no-store', signal:AbortSignal.timeout(40_000) });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     state.results = new Map((data.races || []).map(r => [r.code,r]));
@@ -215,7 +218,7 @@ async function refreshResults() {
     if (confirmedTimes.length) state.lastGoodAt = confirmedTimes.sort().at(-1);
     const allFinal = data.races?.length === 22 && data.races.every(race => Object.values(race.elected || {}).some(Boolean));
     const overdue = STATIC_SITE && !allFinal && Date.now() - new Date(data.checkedAt).getTime() > 12 * 60_000;
-    const status = allFinal ? 'final' : data.available ? (data.staleRaces > 0 || overdue ? 'partial' : 'live') : data.sourceErrors > 0 || overdue ? 'error' : 'waiting';
+    const status = allFinal ? 'final' : data.available ? (data.staleRaces > 0 || overdue ? 'partial' : 'live') : data.sourceErrors > 0 && Date.now() >= COUNT_START ? 'error' : 'waiting';
     setStatus(status, data.checkedAt);
     renderCountyList(); renderRaceCard(); renderSeatsCard(); updateMapColors();
   } catch (error) {
@@ -358,6 +361,10 @@ function selectCounty(code) {
   const distance = ['63000','10017','10018','10020','09007'].includes(code) ? 35 : 51;
   const offset = camera.position.clone().sub(controls.target).normalize().multiplyScalar(distance);
   focusAnimation={ fromTarget:controls.target.clone(), toTarget:target, fromCamera:camera.position.clone(), toCamera:target.clone().add(offset), start:performance.now(), duration:850 };
+  if (window.matchMedia('(max-width:800px)').matches) window.setTimeout(showMobileResults, 500);
+}
+function showMobileResults() {
+  document.querySelector('.right-rail')?.scrollIntoView({ behavior:'smooth', block:'start' });
 }
 function countyCenter(code) {
   const meshes=countyMeshes.get(code)||[];
